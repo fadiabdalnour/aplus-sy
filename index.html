@@ -36,9 +36,20 @@
 <script>
   // عنوان البرنامج عاللابتوب بالمحل. إذا تغيّر IP اللابتوب: غيّره هون وارفع الملف من جديد.
   var BASE = "http://10.10.10.23/p/";
+  // صفحة دخول النت (الهوتسبوت عالميكروتك). إذا تغيّر عنوانها: غيّره هون وارفع الملف من جديد.
+  var HOTSPOT = "http://10.10.10.10/login";
   var code = (location.hash || "").replace(/^#\/?/, "");
-  if (/^[A-Za-z0-9_-]{6,64}(\/me)?$/.test(code)) {
-    var target = BASE + code;
+  var net = /^n\/([A-Za-z0-9._@-]{1,40})(?:\/([A-Za-z0-9._@-]{1,40}))?$/.exec(code);
+  if (net) {
+    document.title = "A PLUS — دخول النت";
+    document.querySelector("#wait p").textContent = "عم ندخّلك عالنت...";
+    document.getElementById("go").textContent = "ادخل عالنت";
+    document.querySelector("#help .mut").textContent = "الكود بيشتغل بس على واي فاي المحل.";
+  }
+  if (net || /^[A-Za-z0-9_-]{6,64}(\/me)?$/.test(code)) {
+    var target = net
+      ? HOTSPOT + "?username=" + encodeURIComponent(net[1]) + "&password=" + encodeURIComponent(net[2] || "")
+      : BASE + code;
     document.getElementById("go").href = target;
     location.replace(target);
     setTimeout(function () {
