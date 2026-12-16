@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>A PLUS — صفحتك</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#46523A;color:#EEF5DA;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;text-align:center}
+  .box{max-width:360px;padding:28px 22px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:2px;color:#F4D58D;font-family:Montserrat,sans-serif}
+  p{margin:10px 0;line-height:1.7;font-size:16px}
+  .spin{width:34px;height:34px;margin:18px auto;border:3px solid rgba(238,245,218,.25);border-top-color:#F4D58D;
+        border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a.btn{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:14px;background:#F4D58D;color:#2F3827;
+        font-weight:700;text-decoration:none;font-size:17px}
+  #help{display:none}
+  .mut{opacity:.75;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>A PLUS</h1>
+  <div id="wait"><div class="spin"></div><p>عم نفتحلك صفحتك...</p></div>
+  <div id="help">
+    <p><b>ما فتحت الصفحة؟</b></p>
+    <p>لازم تكون موصول على <b>واي فاي المحل</b>. وصّل عالواي فاي واكبس هون:</p>
+    <a class="btn" id="go" href="#">افتح صفحتي</a>
+    <p class="mut">الرابط بيشتغل بس جوّا المحل.</p>
+  </div>
+  <div id="bad" style="display:none"><p>الرابط ناقص أو غلط. اطلب رابط جديد من الكاشير.</p></div>
+</div>
+<script>
+  // عنوان البرنامج عاللابتوب بالمحل. إذا تغيّر IP اللابتوب: غيّره هون وارفع الملف من جديد.
+  var BASE = "http://10.10.10.23/p/";
+  var code = (location.hash || "").replace(/^#\/?/, "");
+  if (/^[A-Za-z0-9_-]{6,64}(\/me)?$/.test(code)) {
+    var target = BASE + code;
+    document.getElementById("go").href = target;
+    location.replace(target);
+    setTimeout(function () {
+      document.getElementById("wait").style.display = "none";
+      document.getElementById("help").style.display = "block";
+    }, 4000);
+  } else {
+    document.getElementById("wait").style.display = "none";
+    document.getElementById("bad").style.display = "block";
+  }
+</script>
+</body>
+</html>
