@@ -1,0 +1,13 @@
+{
+  "name": "A PLUS",
+  "short_name": "A PLUS",
+  "lang": "ar",
+  "dir": "rtl",
+  "display": "standalone",
+  "background_color": "#46523A",
+  "theme_color": "#46523A",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
