@@ -44,14 +44,14 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
   var T = {
     ar: {h: 'خلّي كل شي يوصلك', p: 'كود النت، فاتورتك، طلبك وقت يجهز، والهدايا والعروض: بتطلعلك إشعار على موبايلك.', on: 'شغّل الإشعارات', onin: 'ثبّت وشغّل الإشعارات', inst: 'ثبّت A PLUS على شاشتك', wait: 'لحظة…',
-      ih: 'خطوتين بس للآيفون', ip: 'آبل بتسمح بالإشعارات بس من أيقونة على الشاشة.', i1: 'اكبس زر المشاركة ' + SHARE + ' بمتصفح سفاري', i2: 'اختار «إضافة إلى الشاشة الرئيسية» واكبس «إضافة»', i3: 'افتح أيقونة A PLUS من شاشتك، واكبس «شغّل الإشعارات»',
+      ih: 'خطوتين بس للآيفون', ip: 'آبل بتسمح بالإشعارات بس من أيقونة على الشاشة.', i1: 'افتح هالصفحة بسفاري نفسه (إذا فوق في زر ✕: اكبس البوصلة تحت لتنفتح بسفاري)، وبعدين اكبس زر المشاركة ' + SHARE, i2: 'اختار «إضافة إلى الشاشة الرئيسية» واكبس «إضافة»', i3: 'افتح أيقونة A PLUS من شاشتك، واكبس «شغّل الإشعارات»',
       code: 'اكتب الكود', codep: 'بتلاقيه بصفحتك عنا، بقسم «إشعاراتك».', bad: 'الكود 6 أرقام',
       no: 'المتصفح ما بيدعم الإشعارات', nop: 'عالأندرويد افتح هالصفحة من Chrome. وعالآيفون لازم يكون iOS 16.4 أو أحدث.',
-      den: 'الإشعارات ممنوعة', denp: 'منعتها من قبل. افتح إعدادات الموبايل، اختار المتصفح أو تطبيق A PLUS، واسمح بالإشعارات. بعدها ارجع لهون.',
+      den: 'الإشعارات ممنوعة', denp: 'منعتها من قبل. افتح إعدادات الموبايل ← الإشعارات ← A PLUS (أو المتصفح)، واسمح بالإشعارات. بعدها ارجع لهون.',
       fail: 'ما زبط التشغيل. تأكد من النت، وإذا عندك VPN أو مانع إعلانات طفّيه، وجرّب من جديد.', wifi: 'باقي خطوة وحدة', wifip: 'خلّيك على واي فاي المحل، واكبس الزر ليتعرّف السيستم على موبايلك.', bind: 'اربط موبايلي',
       gift: 'افتح هديتك', list: 'إشعاراتك', none: 'لسا ما في شي. أول ما يصير شي بيخصّك بيطلع هون.', page: 'افتح صفحتي', pagep: 'صفحتك بتفتح على واي فاي المحل.', again: 'ما عم توصلني؟ اربط من جديد'},
     en: {h: 'Never miss a thing', p: 'Internet codes, your receipt, your order when it is ready, gifts and offers: all as notifications on your phone.', on: 'Turn on notifications', onin: 'Install and turn on notifications', inst: 'Add A PLUS to my screen', wait: 'One moment…',
-      ih: 'A quick setup for iPhone', ip: 'Apple only allows notifications from an icon on your home screen.', i1: 'Tap the share button ' + SHARE + ' in Safari', i2: 'Choose “Add to Home Screen”, then “Add”', i3: 'Open A PLUS from your home screen and tap “Turn on notifications”',
+      ih: 'A quick setup for iPhone', ip: 'Apple only allows notifications from an icon on your home screen.', i1: 'Open this page in Safari itself (if you see an ✕ at the top, tap the compass at the bottom to open Safari), then tap the share button ' + SHARE, i2: 'Choose “Add to Home Screen”, then “Add”', i3: 'Open A PLUS from your home screen and tap “Turn on notifications”',
       code: 'Enter the code', codep: 'You will find it on your page, under notifications.', bad: 'The code has 6 digits',
       no: 'This browser cannot show notifications', nop: 'On Android, open this page in Chrome. On iPhone you need iOS 16.4 or later.',
       den: 'Notifications are blocked', denp: 'Open your phone settings, choose the browser or the A PLUS app, and allow notifications. Then come back here.',
@@ -63,7 +63,7 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
   if(/^[A-Za-z0-9_-]{8,64}$/.test(t)) S.set('ap_t', t);
   c = /^[0-9]{6}$/.test(c) ? c : '';
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  var app = ios ? navigator.standalone === true : (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
   function tr(k){ return T[L][k]; }
   function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function key(){ var s = atob(C.key.replace(/-/g, '+').replace(/_/g, '/') + '='); return Uint8Array.from(s, function(x){ return x.charCodeAt(0); }); }
