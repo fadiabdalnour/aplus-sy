@@ -1,65 +1,125 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#46523A">
+<meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>A PLUS — صفحتك</title>
+<title>A PLUS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="A PLUS">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#46523A;color:#EEF5DA;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;text-align:center}
-  .box{max-width:360px;padding:28px 22px}
-  h1{margin:0 0 6px;font-size:26px;letter-spacing:2px;color:#F4D58D;font-family:Montserrat,sans-serif}
-  p{margin:10px 0;line-height:1.7;font-size:16px}
-  .spin{width:34px;height:34px;margin:18px auto;border:3px solid rgba(238,245,218,.25);border-top-color:#F4D58D;
-        border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  a.btn{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:14px;background:#F4D58D;color:#2F3827;
-        font-weight:700;text-decoration:none;font-size:17px}
-  #help{display:none}
-  .mut{opacity:.75;font-size:14px}
-</style>
-</head>
-<body>
-<div class="box">
-  <h1>A PLUS</h1>
-  <div id="wait"><div class="spin"></div><p>عم نفتحلك صفحتك...</p></div>
-  <div id="help">
-    <p><b>ما فتحت الصفحة؟</b></p>
-    <p>لازم تكون موصول على <b>واي فاي المحل</b>. وصّل عالواي فاي واكبس هون:</p>
-    <a class="btn" id="go" href="#">افتح صفحتي</a>
-    <p class="mut">الرابط بيشتغل بس جوّا المحل.</p>
-  </div>
-  <div id="bad" style="display:none"><p>الرابط ناقص أو غلط. اطلب رابط جديد من الكاشير.</p></div>
-</div>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F6E6;color:#262D1E;font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;min-height:100dvh}
+header{background:#46523A;color:#EEF5DA;padding:max(16px,env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;gap:12px;border-radius:0 0 28px 28px}
+header img{width:46px;height:46px;border-radius:14px}
+header b{color:#F4D58D;font-size:21px;letter-spacing:.5px}
+header button{margin-inline-start:auto;background:rgba(238,245,218,.12);border:1px solid rgba(244,213,141,.4);color:#F4D58D;border-radius:999px;padding:7px 15px;font:700 14px inherit;font-family:inherit}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:26px;line-height:1.4;margin:8px 0 6px}
+p{margin:0 0 14px;color:#5C6650}
+.btn{display:flex;justify-content:center;width:100%;border:0;border-radius:20px;padding:16px;font:800 18px inherit;font-family:inherit;background:linear-gradient(135deg,#F4D58D,#B98A3E);color:#2B230F;text-decoration:none;margin-top:16px}
+.btn.two{background:#E2EAC9;color:#46523A}
+.btn:disabled{opacity:.6}
+ol{list-style:none;counter-reset:s;padding:0;margin:18px 0}
+ol li{counter-increment:s;position:relative;background:#FBFDF4;border:1px solid rgba(70,82,58,.15);border-radius:22px;padding:14px 60px 14px 16px;margin-bottom:10px}
+html[dir=ltr] ol li{padding:14px 16px 14px 60px}
+ol li:before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#46523A;color:#F4D58D;display:grid;place-items:center;font-weight:800}
+ol svg{width:24px;height:24px;vertical-align:-6px;color:#3478f6}
+input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10px;text-align:center;border:2px solid rgba(70,82,58,.28);border-radius:20px;padding:12px;background:#FBFDF4;color:#262D1E;direction:ltr}
+.n{background:#FBFDF4;border-radius:22px;padding:14px 16px;margin-top:10px;box-shadow:0 8px 24px rgba(38,45,30,.07);white-space:pre-line;overflow-wrap:anywhere}
+.n b{display:block;font-size:18px}.n small{color:#5C6650}
+.msg{background:#F6E1DA;color:#A63D2F;border-radius:18px;padding:12px 16px;margin-top:14px}
+</style></head><body>
+<header><img src="icon-192.png" alt=""><b>A PLUS</b><button type="button" id="lang"></button></header>
+<main id="m"></main>
+<script src="config.js"></script><script src="db.js"></script>
 <script>
-  // عنوان البرنامج عاللابتوب بالمحل. إذا تغيّر IP اللابتوب: غيّره هون وارفع الملف من جديد.
-  var BASE = "http://10.10.10.23/p/";
-  // صفحة دخول النت (الهوتسبوت عالميكروتك). إذا تغيّر عنوانها: غيّره هون وارفع الملف من جديد.
-  var HOTSPOT = "http://10.10.10.10/login";
-  var code = (location.hash || "").replace(/^#\/?/, "");
-  var net = /^n\/([A-Za-z0-9._@-]{1,40})(?:\/([A-Za-z0-9._@-]{1,40}))?$/.exec(code);
-  if (net) {
-    document.title = "A PLUS — دخول النت";
-    document.querySelector("#wait p").textContent = "عم ندخّلك عالنت...";
-    document.getElementById("go").textContent = "ادخل عالنت";
-    document.querySelector("#help .mut").textContent = "الكود بيشتغل بس على واي فاي المحل.";
+(function(){
+  var C = self.APLUS_PUSH, m = document.getElementById('m'), L = 'ar', sub = null, reg = null, err = '', inst = null;
+  // Chrome and Samsung Internet offer real one-tap install here, because this page is https
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); inst = e; if(!document.getElementById('code')) draw(); });
+  addEventListener('appinstalled', function(){ inst = null; if(!document.querySelector('#go:disabled') && !document.getElementById('code')) draw(); });
+  var S = {get: function(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } }, set: function(k, v){ try{ v ? localStorage.setItem(k, v) : localStorage.removeItem(k); }catch(e){} }};
+  var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  var T = {
+    ar: {h: 'خلّي كل شي يوصلك', p: 'كود النت، فاتورتك، طلبك وقت يجهز، والهدايا والعروض: بتطلعلك إشعار على موبايلك.', on: 'شغّل الإشعارات', onin: 'ثبّت وشغّل الإشعارات', inst: 'ثبّت A PLUS على شاشتك', wait: 'لحظة…',
+      ih: 'خطوتين بس للآيفون', ip: 'آبل بتسمح بالإشعارات بس من أيقونة على الشاشة.', i1: 'افتح هالصفحة بسفاري نفسه (إذا فوق في زر ✕: اكبس البوصلة تحت لتنفتح بسفاري)، وبعدين اكبس زر المشاركة ' + SHARE, i2: 'اختار «إضافة إلى الشاشة الرئيسية» واكبس «إضافة»', i3: 'افتح أيقونة A PLUS من شاشتك، واكبس «شغّل الإشعارات»',
+      code: 'اكتب الكود', codep: 'بتلاقيه بصفحتك عنا، بقسم «إشعاراتك».', bad: 'الكود 6 أرقام',
+      no: 'المتصفح ما بيدعم الإشعارات', nop: 'عالأندرويد افتح هالصفحة من Chrome. وعالآيفون لازم يكون iOS 16.4 أو أحدث.',
+      den: 'الإشعارات ممنوعة', denp: 'منعتها من قبل. افتح إعدادات الموبايل ← الإشعارات ← A PLUS (أو المتصفح)، واسمح بالإشعارات. بعدها ارجع لهون.',
+      fail: 'ما زبط التشغيل. تأكد من النت، وإذا عندك VPN أو مانع إعلانات طفّيه، وجرّب من جديد.', wifi: 'باقي خطوة وحدة', wifip: 'خلّيك على واي فاي المحل، واكبس الزر ليتعرّف السيستم على موبايلك.', bind: 'اربط موبايلي',
+      gift: 'افتح هديتك', list: 'إشعاراتك', none: 'لسا ما في شي. أول ما يصير شي بيخصّك بيطلع هون.', page: 'افتح صفحتي', pagep: 'صفحتك بتفتح على واي فاي المحل.', again: 'ما عم توصلني؟ اربط من جديد'},
+    en: {h: 'Never miss a thing', p: 'Internet codes, your receipt, your order when it is ready, gifts and offers: all as notifications on your phone.', on: 'Turn on notifications', onin: 'Install and turn on notifications', inst: 'Add A PLUS to my screen', wait: 'One moment…',
+      ih: 'A quick setup for iPhone', ip: 'Apple only allows notifications from an icon on your home screen.', i1: 'Open this page in Safari itself (if you see an ✕ at the top, tap the compass at the bottom to open Safari), then tap the share button ' + SHARE, i2: 'Choose “Add to Home Screen”, then “Add”', i3: 'Open A PLUS from your home screen and tap “Turn on notifications”',
+      code: 'Enter the code', codep: 'You will find it on your page, under notifications.', bad: 'The code has 6 digits',
+      no: 'This browser cannot show notifications', nop: 'On Android, open this page in Chrome. On iPhone you need iOS 16.4 or later.',
+      den: 'Notifications are blocked', denp: 'Open your phone settings, choose the browser or the A PLUS app, and allow notifications. Then come back here.',
+      fail: 'That did not work. Check your connection, turn off any VPN or ad blocker, and try again.', wifi: 'One last step', wifip: 'Stay on the shop Wi-Fi and press the button so we recognise your phone.', bind: 'Link my phone',
+      gift: 'Open your gift', list: 'Your notifications', none: 'Nothing yet. Anything meant for you will show up here.', page: 'Open my page', pagep: 'Your page opens on the shop Wi-Fi.', again: 'Not receiving them? Link again'}};
+  if(S.get('ap_lang') === 'en') L = 'en';
+  // the customer's key comes after # so it is never sent to the web server; it stays in the address so an iPhone icon keeps it
+  var h = new URLSearchParams(location.hash.slice(1)), t = h.get('t') || '', c = h.get('c') || '';
+  if(/^[A-Za-z0-9_-]{8,64}$/.test(t)) S.set('ap_t', t);
+  c = /^[0-9]{6}$/.test(c) ? c : '';
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var app = ios ? navigator.standalone === true : (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
+  function tr(k){ return T[L][k]; }
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function key(){ var s = atob(C.key.replace(/-/g, '+').replace(/_/g, '/') + '='); return Uint8Array.from(s, function(x){ return x.charCodeAt(0); }); }
+  function head(a, b){ return '<h1>' + tr(a) + '</h1><p>' + tr(b) + '</p>'; }
+  function same(s){ var k = s.options && s.options.applicationServerKey; if(!k) return true; k = new Uint8Array(k); return key().every(function(x, i){ return x === k[i]; }); }
+
+  function pageBtn(){ return S.get('ap_t') ? '<a class="btn" href="' + C.lan + '/p/' + S.get('ap_t') + '">' + tr('page') + '</a><p style="text-align:center;margin-top:8px">' + tr('pagep') + '</p>' : ''; }
+  function add(){ return inst && !app ? '<button class="btn" id="add">' + tr('inst') + '</button>' : ''; }
+  async function install(){ var p = inst; inst = null; if(p) try{ await p.prompt(); await p.userChoice; }catch(e){ console.warn(e); } }
+  async function draw(){
+    document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('lang').textContent = L === 'ar' ? 'EN' : 'ع';
+    var list = []; try{ list = await apDB.all(); }catch(e){}
+    var out;
+    if(ios && !app) out = head('ih', 'ip') + '<ol><li>' + tr('i1') + '</li><li>' + tr('i2') + '</li><li>' + tr('i3') + '</li></ol>';
+    else if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) out = head('no', 'nop');
+    else if(Notification.permission === 'denied') out = head('den', 'denp');
+    else {
+      var know = S.get('ap_t') || c, ask = know ? '' : '<h1 style="font-size:20px;margin-top:22px">' + tr('code') + '</h1><p>' + tr('codep') + '</p><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="' + tr('code') + '">';
+      // a fresh code (staff or iPhone) always links again; otherwise the first notification proves the link works
+      if(sub && list.length && !c) out = (app ? pageBtn() : '') + add() + '<h1>' + tr('list') + '</h1>' + list.map(function(n){ return '<div class="n"><b>' + esc(n.t) + '</b>' + esc(n.b) + '<br><small>' + new Date(n.at).toLocaleString(L === 'ar' ? 'ar-SY-u-nu-latn' : 'en-GB', {dateStyle: 'medium', timeStyle: 'short'}) + '</small>' + (n.u && Date.now() - n.at < 6048e5 ? '<a class="btn" href="' + C.lan + n.u + '">' + tr('gift') + '</a>' : '') + '</div>'; }).join('') +
+        (app ? '' : pageBtn()) + '<button class="btn two" id="go">' + tr('again') + '</button>';
+      else if(sub) out = head('wifi', 'wifip') + ask + '<button class="btn" id="go">' + tr('bind') + '</button>' + add();
+      else out = head('h', 'p') + ask + '<button class="btn" id="go">' + tr(inst ? 'onin' : 'on') + '</button>';
+    }
+    m.innerHTML = out + (err ? '<div class="msg" role="alert">' + tr(err) + '</div>' : '');
+    var b = document.getElementById('go'); if(b) b.onclick = function(){ go(b); };
+    var a = document.getElementById('add'); if(a) a.onclick = async function(){ await install(); draw(); };
   }
-  if (net || /^[A-Za-z0-9_-]{6,64}(\/me)?$/.test(code)) {
-    var target = net
-      ? HOTSPOT + "?username=" + encodeURIComponent(net[1]) + "&password=" + encodeURIComponent(net[2] || "")
-      : BASE + code;
-    document.getElementById("go").href = target;
-    location.replace(target);
-    setTimeout(function () {
-      document.getElementById("wait").style.display = "none";
-      document.getElementById("help").style.display = "block";
-    }, 4000);
-  } else {
-    document.getElementById("wait").style.display = "none";
-    document.getElementById("bad").style.display = "block";
+  async function go(b){
+    var inp = document.getElementById('code'); err = '';
+    if(inp){ c = inp.value.trim(); if(!/^[0-9]{6}$/.test(c)){ c = ''; err = 'bad'; return draw(); } }
+    else if(!S.get('ap_t') && !c) { S.set('ap_t', ''); return draw(); }
+    b.disabled = true; b.textContent = tr('wait');
+    try{
+      if(inst && !app) await install();     // Android only; iPhone never has it, so its permission prompt still comes straight from the tap
+      if(await Notification.requestPermission() !== 'granted') return draw();
+      reg = reg || await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.ready;
+      sub = await reg.pushManager.getSubscription();
+      if(sub && !same(sub)){ await sub.unsubscribe(); sub = null; }
+      if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key()});
+    }catch(e){ console.warn(e); err = 'fail'; return draw(); }
+    var data = {s: sub.toJSON()}; if(c) data.c = c; else data.t = S.get('ap_t');
+    c = ''; location.href = C.lan + '/p/push#' + encodeURIComponent(JSON.stringify(data));
+    setTimeout(draw, 1500);
   }
-</script>
-</body>
-</html>
+  document.getElementById('lang').onclick = function(){ L = L === 'ar' ? 'en' : 'ar'; S.set('ap_lang', L); draw(); };
+  addEventListener('pageshow', function(e){ if(e.persisted) draw(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && !document.getElementById('code')) draw(); });
+  (async function(){
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.addEventListener('message', draw);
+      try{ reg = await navigator.serviceWorker.register('sw.js'); sub = reg.pushManager ? await reg.pushManager.getSubscription() : null; if(sub && !same(sub)) sub = null; }catch(e){ console.warn(e); }
+    }
+    draw();
+  })();
+})();
+</script></body></html>
