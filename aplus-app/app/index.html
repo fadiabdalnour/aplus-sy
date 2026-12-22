@@ -44,14 +44,16 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
   var T = {
     ar: {h: 'خلّي كل شي يوصلك', p: 'كود النت، فاتورتك، طلبك وقت يجهز، والهدايا والعروض: بتطلعلك إشعار على موبايلك.', on: 'شغّل الإشعارات', onin: 'ثبّت وشغّل الإشعارات', inst: 'ثبّت A PLUS على شاشتك', wait: 'لحظة…',
-      ih: 'خطوتين بس للآيفون', ip: 'آبل بتسمح بالإشعارات بس من أيقونة على الشاشة.', i1: 'افتح هالصفحة بسفاري نفسه (إذا فوق في زر ✕: اكبس البوصلة تحت لتنفتح بسفاري)، وبعدين اكبس زر المشاركة ' + SHARE, i2: 'اختار «إضافة إلى الشاشة الرئيسية» واكبس «إضافة»', i3: 'افتح أيقونة A PLUS من شاشتك، واكبس «شغّل الإشعارات»',
+      ih: 'دقيقة وحدة للآيفون', ip: 'آبل بتسمح بالإشعارات بس من أيقونة على الشاشة.', i1: 'اكبس الزر الدهبي تحت لتنفتح الصفحة بسفاري نفسه. (إذا ما فتحت: اكبس البوصلة تحت، أو انسخ الرابط والصقه بسفاري)', i2: 'بسفاري اكبس زر المشاركة ' + SHARE + '. بالآيفونات الجديدة بتلاقيه جوّا زر النقط ••• تحت', i3: 'اختار «إضافة إلى الشاشة الرئيسية». إذا طلعلك خيار «تطبيق ويب» (Open as Web App) خلّيه شغّال، واكبس «إضافة»', i4: 'سكّر سفاري، افتح أيقونة A PLUS الجديدة من شاشتك، اكبس «شغّل الإشعارات» وبعدها «السماح»',
+      saf: 'افتح بسفاري', copy: 'انسخ الرابط', copied: 'انتسخ', i0: 'احذف أيقونة A PLUS عن شاشتك: كبسة طويلة عليها ← حذف. إذا في أكتر من وحدة، احذفهم كلهم', dh: 'الآيفون ما سمح بالإشعارات', dp: 'الحل ناخد أيقونة جديدة. دقيقة وحدة بس، وصفحتك ورصيدك ما بيتأثروا.', ds: 'إذا لقيت A PLUS بالإعدادات ← الإشعارات، شغّلها من هونيك وما في داعي لهالخطوات.', retry: 'جرّب من جديد',
       code: 'اكتب الكود', codep: 'بتلاقيه بصفحتك عنا، بقسم «إشعاراتك».', bad: 'الكود 6 أرقام',
       no: 'المتصفح ما بيدعم الإشعارات', nop: 'عالأندرويد افتح هالصفحة من Chrome. وعالآيفون لازم يكون iOS 16.4 أو أحدث.',
       den: 'الإشعارات ممنوعة', denp: 'منعتها من قبل. افتح إعدادات الموبايل ← الإشعارات ← A PLUS (أو المتصفح)، واسمح بالإشعارات. بعدها ارجع لهون.',
       fail: 'ما زبط التشغيل. تأكد من النت، وإذا عندك VPN أو مانع إعلانات طفّيه، وجرّب من جديد.', wifi: 'باقي خطوة وحدة', wifip: 'خلّيك على واي فاي المحل، واكبس الزر ليتعرّف السيستم على موبايلك.', bind: 'اربط موبايلي',
       gift: 'افتح هديتك', list: 'إشعاراتك', none: 'لسا ما في شي. أول ما يصير شي بيخصّك بيطلع هون.', page: 'افتح صفحتي', pagep: 'صفحتك بتفتح على واي فاي المحل.', again: 'ما عم توصلني؟ اربط من جديد'},
     en: {h: 'Never miss a thing', p: 'Internet codes, your receipt, your order when it is ready, gifts and offers: all as notifications on your phone.', on: 'Turn on notifications', onin: 'Install and turn on notifications', inst: 'Add A PLUS to my screen', wait: 'One moment…',
-      ih: 'A quick setup for iPhone', ip: 'Apple only allows notifications from an icon on your home screen.', i1: 'Open this page in Safari itself (if you see an ✕ at the top, tap the compass at the bottom to open Safari), then tap the share button ' + SHARE, i2: 'Choose “Add to Home Screen”, then “Add”', i3: 'Open A PLUS from your home screen and tap “Turn on notifications”',
+      ih: 'A quick setup for iPhone', ip: 'Apple only allows notifications from an icon on your home screen.', i1: 'Tap the gold button below to open this page in Safari itself. (If nothing happens, tap the compass at the bottom, or copy the link and paste it in Safari)', i2: 'In Safari, tap the share button ' + SHARE + '. On newer iPhones it is inside the ••• button at the bottom', i3: 'Choose “Add to Home Screen”. If you see “Open as Web App”, keep it on, then tap “Add”', i4: 'Close Safari, open the new A PLUS icon, tap “Turn on notifications”, then “Allow”',
+      saf: 'Open in Safari', copy: 'Copy the link', copied: 'Copied', i0: 'Delete the A PLUS icon from your home screen: long press, then delete. If there is more than one, delete them all', dh: 'Your iPhone did not allow notifications', dp: 'A fresh icon fixes it. It takes a minute, and your page and balance are not affected.', ds: 'If you can see A PLUS under Settings → Notifications, just turn it on there and skip these steps.', retry: 'Try again',
       code: 'Enter the code', codep: 'You will find it on your page, under notifications.', bad: 'The code has 6 digits',
       no: 'This browser cannot show notifications', nop: 'On Android, open this page in Chrome. On iPhone you need iOS 16.4 or later.',
       den: 'Notifications are blocked', denp: 'Open your phone settings, choose the browser or the A PLUS app, and allow notifications. Then come back here.',
@@ -71,6 +73,13 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
   function same(s){ var k = s.options && s.options.applicationServerKey; if(!k) return true; k = new Uint8Array(k); return key().every(function(x, i){ return x === k[i]; }); }
 
   function pageBtn(){ return S.get('ap_t') ? '<a class="btn" href="' + C.lan + '/p/' + S.get('ap_t') + '">' + tr('page') + '</a><p style="text-align:center;margin-top:8px">' + tr('pagep') + '</p>' : ''; }
+  // iPhone: links opened from another home-screen icon land in a sheet that can never ask for permission, and it has no line in Settings
+  function mylink(){ var k = S.get('ap_t'); return location.origin + location.pathname + (k ? '#t=' + k : location.hash); }
+  function steps(fresh){
+    return '<ol>' + (fresh ? '<li>' + tr('i0') + '</li>' : '') + ['i1', 'i2', 'i3', 'i4'].map(function(k){ return '<li>' + tr(k) + '</li>'; }).join('') + '</ol>' +
+      '<a class="btn" href="' + esc(mylink().replace(/^https:/, 'x-safari-https:')) + '">' + tr('saf') + '</a><button class="btn two" id="copy">' + tr('copy') + '</button>';
+  }
+  function why(){ var v = (navigator.userAgent.match(/OS ([0-9_]+)/) || [])[1] || '?'; return '<p style="font-size:12px;opacity:.7;text-align:center;margin-top:14px" dir="ltr">iOS ' + v.replace(/_/g, '.') + ' · icon ' + (app ? 1 : 0) + ' · asked ' + (S.get('ap_asked') || 0) + ' · ' + ('Notification' in window ? Notification.permission : 'none') + '</p>'; }
   function add(){ return inst && !app ? '<button class="btn" id="add">' + tr('inst') + '</button>' : ''; }
   async function install(){ var p = inst; inst = null; if(p) try{ await p.prompt(); await p.userChoice; }catch(e){ console.warn(e); } }
   async function draw(){
@@ -78,8 +87,9 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
     document.getElementById('lang').textContent = L === 'ar' ? 'EN' : 'ع';
     var list = []; try{ list = await apDB.all(); }catch(e){}
     var out;
-    if(ios && !app) out = head('ih', 'ip') + '<ol><li>' + tr('i1') + '</li><li>' + tr('i2') + '</li><li>' + tr('i3') + '</li></ol>';
+    if(ios && !app) out = head('ih', 'ip') + steps(false) + why();
     else if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) out = head('no', 'nop');
+    else if(ios && Notification.permission === 'denied') out = head('dh', 'dp') + steps(true) + '<p style="margin-top:16px">' + tr('ds') + '</p><button class="btn two" id="retry">' + tr('retry') + '</button>' + why();
     else if(Notification.permission === 'denied') out = head('den', 'denp');
     else {
       var know = S.get('ap_t') || c, ask = know ? '' : '<h1 style="font-size:20px;margin-top:22px">' + tr('code') + '</h1><p>' + tr('codep') + '</p><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="' + tr('code') + '">';
@@ -91,6 +101,8 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
     }
     m.innerHTML = out + (err ? '<div class="msg" role="alert">' + tr(err) + '</div>' : '');
     var b = document.getElementById('go'); if(b) b.onclick = function(){ go(b); };
+    var r = document.getElementById('retry'); if(r) r.onclick = async function(){ S.set('ap_asked', '1'); try{ await Notification.requestPermission(); }catch(e){} draw(); };
+    var y = document.getElementById('copy'); if(y) y.onclick = async function(){ try{ await navigator.clipboard.writeText(mylink()); y.textContent = tr('copied'); }catch(e){ prompt(tr('copy'), mylink()); } };
     var a = document.getElementById('add'); if(a) a.onclick = async function(){ await install(); draw(); };
   }
   async function go(b){
@@ -100,6 +112,7 @@ input{width:100%;font:800 28px Montserrat,system-ui,sans-serif;letter-spacing:10
     b.disabled = true; b.textContent = tr('wait');
     try{
       if(inst && !app) await install();     // Android only; iPhone never has it, so its permission prompt still comes straight from the tap
+      S.set('ap_asked', '1');
       if(await Notification.requestPermission() !== 'granted') return draw();
       reg = reg || await navigator.serviceWorker.register('sw.js');
       await navigator.serviceWorker.ready;
