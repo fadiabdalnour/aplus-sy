@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>A PLUS — المدير</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#46523A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المدير">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-bill" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5L14 21l2.500-1.500L19 21V3l-2.500 1.500L14 3l-2 1.500L10 3 7.500 4.500zM9 9h6M9 13h6"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h3l-2 3"/></symbol>
+<symbol id="i-ac" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7z" fill="currentColor"/><path d="M5 5v14"/></symbol>
+</defs></svg>
+
+<header><img src="icon.png" alt="" width="38" height="38"><div><b>A PLUS</b><small><i id="dot"></i><span id="at" role="status"></span></small></div><button type="button" id="out" hidden>خروج</button></header>
+
+<main>
+<section id="boot"><p class="none">عم يفتح…</p></section>
+
+<section id="link" class="box" hidden><div class="card"><h1>اربط هالموبايل</h1>
+<p>من لابتوب المحل افتح <b>الإدارة</b>، وبعدها <b>تطبيق المدير</b>، وصوّر الكود يلي هونيك بكاميرا الموبايل.</p>
+<p class="mut">بتعملها مرة وحدة لكل موبايل.</p></div></section>
+
+<section id="login" class="box" hidden><form class="card" id="lform"><h1>أهلاً</h1><label for="pw">كلمة سر المدير</label>
+<input type="password" id="pw" required autocomplete="current-password"><p id="lerr" class="bad" role="alert"></p><button class="btn wide" id="lgo">دخول</button></form></section>
+
+<div id="main" hidden>
+<section id="t-now"><div class="nums" id="n1"></div><div id="open"></div></section>
+<section id="t-bills" hidden><h2>اليوم</h2><div class="nums" id="n2"></div><h2>آخر 7 أيام</h2><div class="card" id="week"></div>
+<h2>الديون <span id="ds"></span></h2><div class="card" id="debts"></div>
+<h2>فواتير اليوم</h2><div class="card" id="bills"></div>
+<details class="card" id="logBox"><summary><span class="nm"><b>شو صار بآخر 24 ساعة</b><small>مين مستلم، ومين عمل شو، والناقص بالمستودع</small></span></summary><div id="shifts"></div><p id="low"></p><div id="log"></div></details></section>
+<section id="t-power" hidden><div class="card" id="bat"></div><div class="card" id="chg" hidden></div></section>
+<section id="t-ac" hidden><div id="acs"><p class="none">عم نسأل المكيفات…</p></div></section>
+<section id="t-music" hidden><div class="card play"><b id="song"></b><small id="songBy"></small>
+<div class="ctl"><button type="button" class="rnd" data-a="prev" aria-label="يلي قبلها"><svg><use href="#i-prev"/></svg></button><button type="button" class="rnd big" id="pp" data-a="play" aria-label="شغّل"><svg><use href="#i-play"/></svg></button><button type="button" class="rnd" data-a="next" aria-label="يلي بعدها"><svg><use href="#i-next"/></svg></button></div>
+<label class="vol"><span>الصوت</span><input type="range" id="vol" min="0" max="100" aria-label="الصوت"><b id="volN"></b></label></div>
+<div id="reqs"></div>
+<form id="find"><input type="search" id="q" placeholder="اسم أغنية أو رابط يوتيوب" aria-label="دوّر على أغنية"><button class="btn">دوّر</button></form><div class="card" id="found"></div>
+<h2>الدور</h2><div class="card" id="queue"></div></section>
+</div>
+</main>
+
+<nav id="nav" hidden>
+<button type="button" data-t="now" aria-current="page"><svg><use href="#i-users"/></svg>الزباين</button>
+<button type="button" data-t="bills"><svg><use href="#i-bill"/></svg>الحسابات</button>
+<button type="button" data-t="power"><svg><use href="#i-bat"/></svg>البطارية</button>
+<button type="button" data-t="ac"><svg><use href="#i-ac"/></svg>المكيفات</button>
+<button type="button" data-t="music"><svg><use href="#i-music"/></svg>الأغاني</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
